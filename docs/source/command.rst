@@ -54,12 +54,17 @@ For example, we want to run the unit tests in verbose mode to get more informati
     import alfred
 
     @alfred.command('test', help="execute unit tests with pytest")
-    @alfred.option('--verbose', help="run pytest in verbose mode", is_flag=True, default=False)
+    @alfred.flag('--verbose', '-v', help="run pytest in verbose mode")
     def test(verbose):
         pytest = alfred.sh('pytest', "pytest is not installed")
         args = [] if not verbose else ['-v']
         args += ['tests']
 
         alfred.run(pytest, args)
+
+Without the flag, ``verbose`` is ``False``. Running ``alfred test --verbose``
+(or ``alfred test -v``) sets it to ``True``. If a flag is declared with
+``default=True``, omitting it returns ``True`` and passing it returns ``False``.
+For options that accept a value, or for more advanced options, use ``alfred.option``.
 
 Click **Next** when you are ready to write your first pipeline !
