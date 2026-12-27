@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 import click
 
@@ -71,3 +71,24 @@ def option(option: str, option_alias: Optional[str] = None, help: str = '', defa
         return decorated
 
     return option_decorated
+
+
+def flag(name: str, option_alias: Optional[str] = None, help: str = '', default: bool = False) -> Callable:  # pylint: disable=redefined-builtin
+    """
+    Declare a boolean flag on a command, with an optional short alias.
+
+    If omitted, the flag has its default value. If present, it has the opposite
+    boolean value and takes no argument.
+
+    >>> @alfred.command("ci")
+    >>> @alfred.flag("--frontend", "-f", help="Run frontend tasks")
+    >>> def ci(frontend: bool):
+    >>>     print(frontend)
+
+    :param name: flag name (--flag)
+    :param option_alias: short alias (-f)
+    :param help: inline documentation
+    :param default: value when the flag is omitted (False by default)
+    """
+    declarations = (name,) if option_alias is None else (name, option_alias)
+    return click.option(*declarations, help=help, default=default, is_flag=True, flag_value=not default)
