@@ -53,7 +53,7 @@ def option(option: str, option_alias: Optional[str] = None, help: str = '', defa
     >>> @alfred.command("hello_world")
     >>> @alfred.option("--name", "-n", help="Name of the person to greet", default="world")
     >>> def hello_world(name: str):
-    >>>     print("hello {name}")
+    >>>     print(f"hello {name}")
 
     Alfred forwards additional keyword arguments to Click's ``option`` decorator.
     Useful `Click Option parameters <https://click.palletsprojects.com/en/8.1.x/api/#click.Option>`_ include:
