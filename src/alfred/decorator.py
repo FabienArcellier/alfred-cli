@@ -55,11 +55,28 @@ def option(option: str, option_alias: Optional[str] = None, help: str = '', defa
     >>> def hello_world(name: str):
     >>>     print("hello {name}")
 
-    :param option: option name (--option)
-    :param option_alias: short option (-o)
-    :param help: inline documentation
-    :param default: default value if option is not provided (None by default)
-    :param allow to use any click supported attributes (see https://click.palletsprojects.com/en/latest/api/), support is not garanteed in long term
+    Alfred forwards additional keyword arguments to Click's ``option`` decorator.
+    Useful `Click Option parameters <https://click.palletsprojects.com/en/8.1.x/api/#click.Option>`_ include:
+
+    * ``type``: convert and validate a value (for example, ``int`` or ``click.Choice``).
+    * ``required=True``: require the caller to supply a value if no other source provides one.
+    * ``multiple=True``: accept the same option more than once and receive a tuple of values.
+    * ``nargs``: collect a fixed number of values for one occurrence of an option.
+    * ``is_flag=True``: make a switch that takes no argument; use ``default=False`` for a boolean switch.
+    * ``count=True``: count occurrences of an option, such as ``-vv``.
+    * ``envvar``: read a value from an environment variable when the option is omitted.
+    * ``show_default=True``: include the default value in the command's help.
+    * ``prompt=True`` or a prompt string: ask for a missing value interactively.
+    * ``callback``: validate or transform a value before it reaches the command.
+
+    See also `Click's options guide <https://click.palletsprojects.com/en/8.1.x/options/>`_.
+    Support for forwarded attributes depends on the installed Click version.
+
+    :param option: option declaration (for example, ``--name``); Click derives the function parameter name from it.
+    :param option_alias: optional second declaration, usually a short alias (for example, ``-n``).
+    :param help: description displayed by the command's ``--help``.
+    :param default: default value if no other source supplies a value (None by default).
+    :param attrs: additional keyword arguments passed unchanged to Click's option decorator.
 
     """
     def option_decorated(func):
